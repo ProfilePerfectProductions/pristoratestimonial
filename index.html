@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pristora Pressure Washers - Testimonial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f9ff 0%, #e6f0ff 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 82, 204, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0066cc;
+            font-size: 16px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #0066cc;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230066cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+        
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            margin: 10px 0;
+        }
+        
+        .star-rating input {
+            display: none;
+        }
+        
+        .star-rating label {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .star-rating label i {
+            font-size: 32px;
+            color: #ddd;
+            transition: color 0.2s;
+        }
+        
+        .star-rating input:checked ~ label i,
+        .star-rating label:hover i,
+        .star-rating label:hover ~ label i {
+            color: #ffc107;
+        }
+        
+        .star-rating input:checked + label i,
+        .star-rating input:checked ~ label i {
+            color: #ffc107;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .service-icon {
+            margin-right: 10px;
+            color: #0066cc;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5f9ff;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .star-rating label {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .star-rating label i {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-star"></i> Share Your Experience</h1>
+            <p>We value your feedback about our pressure washing services</p>
+        </div>
+        
+        <form action="https://formspree.io/f/xwplrnrb" method="POST" id="testimonial-form">
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user service-icon"></i>Your Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="John Smith" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope service-icon"></i>Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service"><i class="fas fa-concierge-bell service-icon"></i>Service Received <span class="required">*</span></label>
+                    <select id="service" name="service" class="form-control" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option value="Roof washing">Roof washing</option>
+                        <option value="Solar panel cleaning">Solar panel cleaning</option>
+                        <option value="Gutter cleaning">Gutter cleaning</option>
+                        <option value="House exterior wash">House exterior wash</option>
+                        <option value="Driveway Pressure Washing">Driveway Pressure Washing</option>
+                        <option value="Sidewalk & Patio Cleaning">Sidewalk & Patio Cleaning</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-star service-icon"></i>Rate Your Experience <span class="required">*</span></label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5"><i class="fas fa-star"></i></label>
+                        
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4"><i class="fas fa-star"></i></label>
+                        
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3"><i class="fas fa-star"></i></label>
+                        
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2"><i class="fas fa-star"></i></label>
+                        
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="testimonial"><i class="fas fa-comment service-icon"></i>Your Testimonial <span class="required">*</span></label>
+                    <textarea id="testimonial" name="testimonial" class="form-control" placeholder="Please share your experience with our service..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Testimonial</button>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <p>© 2025 Pristora Pressure Washers. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('testimonial-form');
+            
+            form.addEventListener('submit', function(e) {
+                // Check if rating is selected
+                const ratingSelected = document.querySelector('input[name="rating"]:checked');
+                if (!ratingSelected) {
+                    e.preventDefault();
+                    alert('Please select a star rating before submitting.');
+                    return false;
+                }
+                
+                // Form will submit to Formspree
+                return true;
+            });
+        });
+    </script>
+</body>
+</html>
