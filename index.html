@@ -31,6 +31,7 @@
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0, 82, 204, 0.15);
             overflow: hidden;
+            position: relative;
         }
         
         .header {
@@ -168,6 +169,36 @@
             font-size: 14px;
         }
         
+        /* Thank you message styling */
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 60px 30px;
+        }
+        
+        .thank-you-message i {
+            font-size: 80px;
+            color: #28a745;
+            margin-bottom: 25px;
+        }
+        
+        .thank-you-message h2 {
+            font-size: 36px;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-message p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .thank-you-message .btn {
+            max-width: 250px;
+            margin: 0 auto;
+        }
+        
         @media (max-width: 600px) {
             .header {
                 padding: 20px;
@@ -185,6 +216,18 @@
             .star-rating label i {
                 font-size: 28px;
             }
+            
+            .thank-you-message {
+                padding: 40px 20px;
+            }
+            
+            .thank-you-message i {
+                font-size: 60px;
+            }
+            
+            .thank-you-message h2 {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
@@ -195,62 +238,71 @@
             <p>We value your feedback about our pressure washing services</p>
         </div>
         
-        <form action="https://formspree.io/f/xwplrnrb" method="POST" id="testimonial-form">
-            <div class="form-container">
-                <div class="form-group">
-                    <label for="name"><i class="fas fa-user service-icon"></i>Your Name <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" class="form-control" placeholder="John Smith" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email"><i class="fas fa-envelope service-icon"></i>Email Address <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="service"><i class="fas fa-concierge-bell service-icon"></i>Service Received <span class="required">*</span></label>
-                    <select id="service" name="service" class="form-control" required>
-                        <option value="" disabled selected>Select a service</option>
-                        <option value="Roof washing">Roof washing</option>
-                        <option value="Solar panel cleaning">Solar panel cleaning</option>
-                        <option value="Gutter cleaning">Gutter cleaning</option>
-                        <option value="House exterior wash">House exterior wash</option>
-                        <option value="Driveway Pressure Washing">Driveway Pressure Washing</option>
-                        <option value="Sidewalk & Patio Cleaning">Sidewalk & Patio Cleaning</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-star service-icon"></i>Rate Your Experience <span class="required">*</span></label>
-                    <div class="star-rating">
-                        <input type="radio" id="star5" name="rating" value="5" required>
-                        <label for="star5"><i class="fas fa-star"></i></label>
-                        
-                        <input type="radio" id="star4" name="rating" value="4">
-                        <label for="star4"><i class="fas fa-star"></i></label>
-                        
-                        <input type="radio" id="star3" name="rating" value="3">
-                        <label for="star3"><i class="fas fa-star"></i></label>
-                        
-                        <input type="radio" id="star2" name="rating" value="2">
-                        <label for="star2"><i class="fas fa-star"></i></label>
-                        
-                        <input type="radio" id="star1" name="rating" value="1">
-                        <label for="star1"><i class="fas fa-star"></i></label>
+        <div id="form-section">
+            <form action="https://formspree.io/f/xwplrnrb" method="POST" id="testimonial-form">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user service-icon"></i>Your Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="John Smith" required>
                     </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope service-icon"></i>Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service"><i class="fas fa-concierge-bell service-icon"></i>Service Received <span class="required">*</span></label>
+                        <select id="service" name="service" class="form-control" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="Roof washing">Roof washing</option>
+                            <option value="Solar panel cleaning">Solar panel cleaning</option>
+                            <option value="Gutter cleaning">Gutter cleaning</option>
+                            <option value="House exterior wash">House exterior wash</option>
+                            <option value="Driveway Pressure Washing">Driveway Pressure Washing</option>
+                            <option value="Sidewalk & Patio Cleaning">Sidewalk & Patio Cleaning</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-star service-icon"></i>Rate Your Experience <span class="required">*</span></label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required>
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="testimonial"><i class="fas fa-comment service-icon"></i>Your Testimonial <span class="required">*</span></label>
+                        <textarea id="testimonial" name="testimonial" class="form-control" placeholder="Please share your experience with our service..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Testimonial</button>
                 </div>
-                
-                <div class="form-group">
-                    <label for="testimonial"><i class="fas fa-comment service-icon"></i>Your Testimonial <span class="required">*</span></label>
-                    <textarea id="testimonial" name="testimonial" class="form-control" placeholder="Please share your experience with our service..." required></textarea>
-                </div>
-                
-                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Testimonial</button>
-            </div>
-        </form>
+            </form>
+        </div>
+        
+        <div id="thank-you-message" class="thank-you-message">
+            <i class="fas fa-check-circle"></i>
+            <h2>Thank You For Your Feedback!</h2>
+            <p>We appreciate you taking the time to share your experience with us. Your testimonial helps us improve our services.</p>
+            <button class="btn" onclick="location.reload()"><i class="fas fa-redo"></i> Submit Another Testimonial</button>
+        </div>
         
         <div class="footer">
-            <p>© 2025 Pristora Pressure Washers. All rights reserved.</p>
+            <p>© 2025 Pristora Pressure Washers. All rights reserved. Developed by Profile Perfect Agency</p>
         </div>
     </div>
 
@@ -267,8 +319,40 @@
                     return false;
                 }
                 
-                // Form will submit to Formspree
-                return true;
+                // Prevent default form submission
+                e.preventDefault();
+                
+                // Simulate form submission (in a real scenario, you would use AJAX)
+                // Here we're just showing the thank you message after a short delay
+                setTimeout(function() {
+                    document.getElementById('form-section').style.display = 'none';
+                    document.getElementById('thank-you-message').style.display = 'block';
+                }, 500);
+                
+                // If you want to actually submit the form to Formspree via AJAX:
+                
+                const formData = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById('form-section').style.display = 'none';
+                        document.getElementById('thank-you-message').style.display = 'block';
+                    } else {
+                        alert('There was a problem submitting your form. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    alert('There was a problem submitting your form. Please try again.');
+                });
+                
+                
+                return false;
             });
         });
     </script>
